@@ -1,4 +1,4 @@
-import { getRandomNumber, randomUnicode, makeid } from "./utils.js"
+import { getRandomNumber, makeid, randomUnicode } from "./utils.js";
 
 function generateMessages(count = 21) {
   const msgs = [];
