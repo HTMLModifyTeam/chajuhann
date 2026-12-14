@@ -2030,6 +2030,8 @@ button {
 }
 
 .wb-img {
+  position: relative;
+  overflow: hidden;
   height: 150px;
   display: flex;
   align-items: flex-end;
@@ -2037,6 +2039,14 @@ button {
   color: rgba(255, 255, 255, .7);
   font-size: 11px;
   margin-bottom: 10px;
+}
+
+.wb-img img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 .wb-rep {
@@ -2118,36 +2128,6 @@ button {
   align-items: center;
   justify-content: space-between;
   padding: 0 12px 8px;
-}
-
-.tw-hold {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  padding: 6px 12px 6px 8px;
-  border-radius: 5px;
-  background: linear-gradient(#5b8fbf, #2d5b88);
-  font-size: 13px;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .25);
-}
-
-.tw-hold i {
-  width: 14px;
-  height: 14px;
-  background: linear-gradient(90deg, #fff 0 35%, transparent 35% 65%, #fff 65%);
-}
-
-.tw-hold.on {
-  background: linear-gradient(#f5a623, #c97c0e);
-}
-
-.tw-hold.on i {
-  background: none;
-  border-left: 12px solid #fff;
-  border-top: 7px solid transparent;
-  border-bottom: 7px solid transparent;
-  width: 0;
-  height: 0;
 }
 
 .callscr.tw .cs-state {

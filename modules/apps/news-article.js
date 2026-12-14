@@ -22,12 +22,12 @@ export class NewsArticle {
   }
 
   html() {
-    const { title, press, time, body } = this.#news;
-    return `
+    const { title, press, time, body, photo } = this.#news;
+    return ` 
       <div class="wb-top sm"><b class="wb-logo">${esc(this.#portal.name)} 뉴스</b></div>
-      <article class="wb-art"><h1>${esc(title)}</h1><p class="wb-meta">${esc(press)} | 입력 ${esc(time)}</p>
-        <div class="wb-img" style="background:${tint(this.#index + 5)}">사진</div>
-        ${body.map(paragraph => `<p>${esc(paragraph)}</p>`).join("")}
+      <article class="wb-art"><h1>${esc(title)}</h1><p class="wb-meta">${esc(press)} | 입력 ${esc(time)}</p>` +
+        (photo === null ? '' : `<div class="wb-img" style="background:${tint(this.#index + 5)}">${photo ? `<img src="${esc(photo)}" alt="">` : "사진"}</div>`) +
+        `${body.map(paragraph => `<p>${esc(paragraph)}</p>`).join("")}
         <p class="wb-rep">${esc(press)} 기자 · 무단 전재 및 재배포 금지</p></article>${this.#commentsHTML()}`;
   }
 

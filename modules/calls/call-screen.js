@@ -6,7 +6,7 @@ import { KEYS } from "../apps/phone-app.js";
 const shellHTML = (name, subtitle, incoming) => `<section class="scr callscr tw${incoming ? " incall" : ""}">
   <div class="tw-head"><div class="tw-name">${esc(name)}</div><div class="tw-sub">${esc(subtitle || "")}</div></div>
   <div class="cs-line" data-line></div>
-  <div class="tw-bar"><button class="tw-hold" data-hold><i></i><span>일시중단</span></button><span class="cs-state" data-state>${incoming ? "수신 전화" : "발신 중…"}</span></div>
+  <div class="tw-bar"><span class="cs-state" data-state>${incoming ? "수신 전화" : "발신 중…"}</span></div>
   <div class="tw-grid" data-grid${incoming ? " hidden" : ""}>
     <button data-tk="pad"><i class="tw-padic">${[1, 2, 3, 4].map(n => `<b>${n}</b>`).join("")}</i>다이얼</button>
     <button class="tw-end" data-end>${ICONS.handset}통화 종료</button>
@@ -79,10 +79,6 @@ export class CallScreen {
       if (button.dataset.tk === "pad") pad.hidden = false;
       else button.classList.toggle("on");
     });
-    this.find("[data-hold]").onclick = ({ currentTarget }) => {
-      const held = currentTarget.classList.toggle("on");
-      currentTarget.querySelector("span").textContent = held ? "통화 재개" : "일시중단";
-    };
     this.find("[data-hide]").onclick = () => {
       pad.hidden = true;
     };
